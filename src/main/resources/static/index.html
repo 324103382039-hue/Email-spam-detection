@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Spam Detection System - AI/ML Java Full Stack</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons & FontAwesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-navy shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center fw-bold fs-4" href="#">
+                <span class="brand-icon me-2"><i class="fa-solid fa-shield-halved text-warning"></i></span>
+                <span>📧 EMAIL SPAM DETECTION SYSTEM</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill me-2">
+                    <i class="fa-brands fa-java me-1"></i> Java 17 &amp; Spring Boot
+                </span>
+                <span class="badge bg-info-subtle text-info border border-info-subtle px-3 py-2 rounded-pill d-none d-md-inline-block">
+                    <i class="fa-solid fa-brain me-1"></i> TF-IDF + Naive Bayes
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container my-4 my-md-5">
+
+        <!-- Top Statistics Dashboard -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted small mb-1 text-uppercase fw-semibold">Total Emails</p>
+                            <h3 class="fw-bold mb-0 text-dark" id="stat-total">0</h3>
+                        </div>
+                        <div class="stat-icon bg-primary-subtle text-primary rounded-circle">
+                            <i class="fa-solid fa-envelope-open-text fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted small mb-1 text-uppercase fw-semibold">Spam Emails</p>
+                            <h3 class="fw-bold mb-0 text-danger" id="stat-spam">0</h3>
+                        </div>
+                        <div class="stat-icon bg-danger-subtle text-danger rounded-circle">
+                            <i class="fa-solid fa-triangle-exclamation fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted small mb-1 text-uppercase fw-semibold">Not Spam Emails</p>
+                            <h3 class="fw-bold mb-0 text-success" id="stat-ham">0</h3>
+                        </div>
+                        <div class="stat-icon bg-success-subtle text-success rounded-circle">
+                            <i class="fa-solid fa-circle-check fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="card stat-card border-0 shadow-sm rounded-4 h-100 p-3 bg-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-muted small mb-1 text-uppercase fw-semibold">Spam Rate</p>
+                            <h3 class="fw-bold mb-0 text-warning" id="stat-rate">0.00%</h3>
+                        </div>
+                        <div class="stat-icon bg-warning-subtle text-warning rounded-circle">
+                            <i class="fa-solid fa-chart-pie fs-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Workspace: Form & Prediction Result -->
+        <div class="row g-4 mb-5">
+            <!-- Email Input Form Column -->
+            <div class="col-lg-7">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="card-title fw-bold mb-0 text-dark">
+                            <i class="fa-solid fa-magnifying-glass me-2 text-primary"></i>Analyze Email
+                        </h4>
+                        <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" id="btn-clear">
+                            <i class="fa-solid fa-rotate-left me-1"></i> Clear
+                        </button>
+                    </div>
+
+                    <!-- Quick Sample Buttons for Instant Testing -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold text-uppercase mb-2">
+                            <i class="fa-solid fa-bolt text-warning me-1"></i> Quick Test Presets:
+                        </label>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-sm btn-light border sample-btn text-danger fw-semibold" onclick="loadSample(1)">
+                                <i class="fa-solid fa-gift me-1"></i> Test 1 (Spam Prize)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-light border sample-btn text-success fw-semibold" onclick="loadSample(2)">
+                                <i class="fa-solid fa-users me-1"></i> Test 2 (Meeting)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-light border sample-btn text-danger fw-semibold" onclick="loadSample(3)">
+                                <i class="fa-solid fa-money-bill-wave me-1"></i> Test 3 (Cash Offer)
+                            </button>
+                            <button type="button" class="btn btn-sm btn-light border sample-btn text-success fw-semibold" onclick="loadSample(4)">
+                                <i class="fa-solid fa-book-open me-1"></i> Test 4 (Assignment)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Validation Alert Box -->
+                    <div id="validation-alert" class="alert alert-danger d-none rounded-3 py-2 px-3 align-items-center mb-3" role="alert">
+                        <i class="fa-solid fa-circle-exclamation me-2 fs-5"></i>
+                        <span id="validation-message">Please enter an email before checking.</span>
+                    </div>
+
+                    <!-- Input Form -->
+                    <form id="spam-form" onsubmit="handleEmailCheck(event)">
+                        <div class="mb-3">
+                            <label for="email-subject" class="form-label fw-semibold text-secondary">
+                                Email Subject
+                            </label>
+                            <input type="text" class="form-control form-control-lg rounded-3 shadow-none custom-input" 
+                                   id="email-subject" placeholder="e.g. Congratulations You Won or Project Meeting" maxlength="500">
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="d-flex justify-content-between">
+                                <label for="email-body" class="form-label fw-semibold text-secondary">
+                                    Email Body
+                                </label>
+                                <span class="text-muted small" id="char-count">0 characters</span>
+                            </div>
+                            <textarea class="form-control rounded-3 shadow-none custom-input" id="email-body" rows="6" 
+                                      placeholder="Paste or type the full email message content here..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-lg w-100 py-3 rounded-3 fw-bold fs-5 shadow-sm check-btn" id="btn-submit">
+                            <span id="btn-spinner" class="spinner-border spinner-border-sm me-2 d-none" role="status" aria-hidden="true"></span>
+                            <i class="fa-solid fa-shield-virus me-2" id="btn-icon"></i>
+                            <span id="btn-text">CHECK EMAIL</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Prediction Result Card Column -->
+            <div class="col-lg-5">
+                <div class="card border-0 shadow-sm rounded-4 h-100 p-4 bg-white d-flex flex-column justify-content-between" id="result-container">
+                    <div>
+                        <h4 class="card-title fw-bold mb-3 text-dark">
+                            <i class="fa-solid fa-chart-simple me-2 text-primary"></i>Detection Result
+                        </h4>
+
+                        <!-- Placeholder when no prediction has been run yet -->
+                        <div id="result-placeholder" class="text-center py-5 text-muted">
+                            <div class="placeholder-icon mb-3">
+                                <i class="fa-solid fa-envelope-circle-check display-3 text-secondary opacity-50"></i>
+                            </div>
+                            <h5 class="fw-semibold text-secondary">No Email Analyzed Yet</h5>
+                            <p class="small text-muted px-4">
+                                Enter an email subject and body, or select a quick test preset on the left, then click <strong>CHECK EMAIL</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Result Display Box (Hidden by default) -->
+                        <div id="result-display" class="d-none animate-fade-in">
+                            <!-- SPAM Result Card -->
+                            <div id="result-card-spam" class="p-4 rounded-4 result-box result-spam mb-3 d-none">
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="status-emoji me-3">🚨</span>
+                                    <div>
+                                        <h2 class="fw-black mb-0 text-danger text-tracking">SPAM</h2>
+                                        <span class="badge bg-danger text-white px-3 py-1 rounded-pill mt-1">High Risk Detected</span>
+                                    </div>
+                                </div>
+                                <p class="mb-3 text-danger-dark fw-medium">
+                                    This email is classified as <strong>SPAM</strong>. It exhibits patterns characteristic of phishing, prize scams, or unsolicited bulk mail.
+                                </p>
+                            </div>
+
+                            <!-- NOT SPAM Result Card -->
+                            <div id="result-card-ham" class="p-4 rounded-4 result-box result-ham mb-3 d-none">
+                                <div class="d-flex align-items-center mb-3">
+                                    <span class="status-emoji me-3">✅</span>
+                                    <div>
+                                        <h2 class="fw-black mb-0 text-success text-tracking">NOT SPAM</h2>
+                                        <span class="badge bg-success text-white px-3 py-1 rounded-pill mt-1">Legitimate Mail</span>
+                                    </div>
+                                </div>
+                                <p class="mb-3 text-success-dark fw-medium">
+                                    This email is classified as <strong>NOT SPAM</strong>. It appears to be standard conversational, workplace, or academic correspondence.
+                                </p>
+                            </div>
+
+                            <!-- Confidence Score Gauge -->
+                            <div class="confidence-container bg-light p-3 rounded-4 border mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="fw-bold text-secondary">
+                                        <i class="fa-solid fa-gauge-high me-1 text-primary"></i> Confidence:
+                                    </span>
+                                    <span class="fs-4 fw-extrabold text-dark" id="confidence-value">0.00%</span>
+                                </div>
+                                <div class="progress rounded-pill" style="height: 12px;">
+                                    <div id="confidence-bar" class="progress-bar progress-bar-striped progress-bar-animated" 
+                                         role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Explanation Footer -->
+                    <div class="border-top pt-3 mt-3">
+                        <div class="d-flex align-items-center justify-content-between text-muted small">
+                            <span><i class="fa-solid fa-microchip me-1 text-info"></i> Pipeline:</span>
+                            <span class="font-monospace text-secondary">Text Clean &rarr; TF-IDF &rarr; Naive Bayes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Email Prediction History Table -->
+        <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-5">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+                <div>
+                    <h4 class="card-title fw-bold mb-1 text-dark">
+                        <i class="fa-solid fa-clock-rotate-left me-2 text-primary"></i>Email History
+                    </h4>
+                    <p class="text-muted small mb-0">Record of all analyzed emails stored in MySQL database</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <input type="text" id="history-search" class="form-control form-control-sm rounded-pill px-3" 
+                           placeholder="Search subject or prediction..." onkeyup="filterHistoryTable()">
+                    <button class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" onclick="loadEmailHistory()">
+                        <i class="fa-solid fa-arrow-rotate-right me-1"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Table Responsive Wrapper -->
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0" id="history-table">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col" style="width: 80px;">ID</th>
+                            <th scope="col">Subject</th>
+                            <th scope="col" style="width: 140px;">Prediction</th>
+                            <th scope="col" style="width: 140px;">Confidence</th>
+                            <th scope="col" style="width: 180px;">Date &amp; Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody">
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">
+                                <i class="fa-solid fa-spinner fa-spin me-2"></i> Loading prediction history...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-4 bg-white border-top text-center text-muted small">
+        <div class="container">
+            <p class="mb-1 fw-semibold text-dark">
+                📧 Email Spam Detection System &bull; Java Full Stack College Project
+            </p>
+            <p class="mb-0 text-muted">
+                Powered by Spring Boot 3 &bull; Spring Data JPA &bull; MySQL &bull; TF-IDF &bull; Multinomial Naive Bayes
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Application Logic JS -->
+    <script src="script.js"></script>
+</body>
+</html>

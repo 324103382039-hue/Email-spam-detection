@@ -1,0 +1,168 @@
+/* ===================================================================
+   EMAIL SPAM DETECTION SYSTEM - CUSTOM STYLES
+   =================================================================== */
+
+:root {
+    --primary-color: #3b82f6;
+    --primary-hover: #2563eb;
+    --navy-bg: #0f172a;
+    --danger-color: #ef4444;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --success-color: #10b981;
+    --success-bg: #ecfdf5;
+    --success-border: #a7f3d0;
+    --body-bg: #f8fafc;
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--body-bg);
+    color: #334155;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+.bg-navy {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.brand-icon {
+    font-size: 1.5rem;
+}
+
+/* Stat Cards */
+.stat-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #f1f5f9;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.07) !important;
+}
+
+.stat-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Custom Form Controls */
+.custom-input {
+    border: 1.5px solid #e2e8f0;
+    background-color: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.custom-input:focus {
+    background-color: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.sample-btn {
+    border-radius: 20px;
+    transition: all 0.15s ease;
+}
+
+.sample-btn:hover {
+    transform: scale(1.03);
+    background-color: #f1f5f9;
+}
+
+.check-btn {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.check-btn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px -3px rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Results Display Box */
+.result-box {
+    border-width: 2px;
+    border-style: solid;
+}
+
+.result-spam {
+    background-color: var(--danger-bg);
+    border-color: var(--danger-border);
+}
+
+.result-ham {
+    background-color: var(--success-bg);
+    border-color: var(--success-border);
+}
+
+.status-emoji {
+    font-size: 2.75rem;
+}
+
+.text-tracking {
+    letter-spacing: 1px;
+}
+
+.text-danger-dark {
+    color: #991b1b;
+}
+
+.text-success-dark {
+    color: #065f46;
+}
+
+/* Animations */
+.animate-fade-in {
+    animation: fadeIn 0.35s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Table Styling */
+.table th {
+    font-weight: 600;
+    color: #64748b;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    border-top: none;
+}
+
+.table td {
+    color: #334155;
+    font-size: 0.925rem;
+}
+
+.badge-spam {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 1px solid #fca5a5;
+    font-weight: 700;
+}
+
+.badge-ham {
+    background-color: #d1fae5;
+    color: #059669;
+    border: 1px solid #6ee7b7;
+    font-weight: 700;
+}
